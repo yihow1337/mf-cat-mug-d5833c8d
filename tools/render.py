@@ -378,8 +378,8 @@ def cat(cv):
 
     # ---- body -------------------------------------------------------------
     cv[:] = fur_fringe(cv, body, FUR * 0.82 + FUR_DK * 0.18, 61, 0.8, 4.5)
-    g = vgrad(500, 870, FUR_LT * 0.28 + FUR * 0.72, FUR_DK)
-    g = g * 0.62 + hgrad(240, 660, FUR_DK * 0.55 + FUR * 0.45, FUR_LT * 0.55 + FUR * 0.45) * 0.38
+    g = vgrad(500, 870, FUR, FUR_DK)
+    g = g * 0.66 + hgrad(240, 660, FUR_DK * 0.62 + FUR * 0.38, FUR_LT * 0.4 + FUR * 0.6) * 0.34
     cv[:] = paint(cv, body, np.clip(g, 0, 1))
     cv[:] = volume(cv, body, RIM, FUR_DK, kl=0.4, kd=0.62, soft=46.0)
     cv[:] = mul(cv, body * np.clip((fur - 0.47) * 1.7, 0, 1), hx("#AE4F15"), 0.34)
@@ -474,8 +474,8 @@ def cat(cv):
         cv[:] = volume(cv, ear, RIM, FUR_DK, kl=0.5, kd=0.45, soft=14.0)
 
     cv[:] = fur_fringe(cv, head, FUR * 0.84 + FUR_DK * 0.16, 79, 0.8, 5.0)
-    hg = vgrad(240, 560, FUR_LT * 0.6 + FUR * 0.4, FUR)
-    hg = hg * 0.55 + hgrad(230, 660, FUR * 0.6 + FUR_DK * 0.4, FUR_LT * 0.7 + FUR * 0.3) * 0.45
+    hg = vgrad(240, 560, FUR_LT * 0.42 + FUR * 0.58, FUR)
+    hg = hg * 0.55 + hgrad(230, 660, FUR * 0.5 + FUR_DK * 0.5, FUR_LT * 0.55 + FUR * 0.45) * 0.45
     cv[:] = paint(cv, head, np.clip(hg, 0, 1))
     cv[:] = volume(cv, head, RIM, FUR_DK, kl=0.45, kd=0.56, soft=40.0)
     cv[:] = mul(cv, head * np.clip((fur - 0.48) * 1.6, 0, 1), hx("#B25418"), 0.3)
@@ -572,8 +572,8 @@ def eyes(cv, head):
             x1, y1 = cx + math.cos(t) * 62, cy + math.sin(t) * 58
             cv[:] = screen(cv, m_taper([(x0, y0), (x1, y1)], 6, 2, blur=1.8) * eye, EYE_IN, 0.14)
 
-        # pupil rolled heavenward
-        px, py = cx + side * 3, cy - 15
+        # pupils rolled up and pointedly away from the evidence on the right
+        px, py = cx - 15, cy - 21
         cv[:] = screen(cv, m_ellipse(px, py, 44, 40, blur=10.0) * eye, EYE_IN, 0.4)
         cv[:] = paint(cv, m_ellipse(px, py, 25, 31, 0, blur=1.0), PUPIL, 0.97)
         cv[:] = mul(cv, m_ellipse(px, py, 33, 38, 0, blur=6.0) * eye, hx("#4C6B22"), 0.45)
