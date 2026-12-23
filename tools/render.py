@@ -370,6 +370,11 @@ def fur_fringe(cv, mask, color, seed=61, amount=0.75, reach=4.0):
 def cat(cv):
     body, head, earl, earr = cat_masks()
 
+    # shadow thrown back onto the wall, away from the window light
+    wall_shadow = np.roll(blur_arr(np.maximum(body, head), 17.0), (-26, -156), axis=(0, 1))
+    wall_shadow = wall_shadow * np.clip((COUNTER_BACK + 6 - YY) / 24.0, 0, 1)
+    cv[:] = mul(cv, wall_shadow, hx("#5E2C14"), 0.36)
+
     # contact + cast shadow on the counter
     cv[:] = mul(cv, m_ellipse(426, 850, 272, 46, blur=24.0), hx("#4A2109"), 0.5)
     cv[:] = mul(cv, m_ellipse(440, 844, 196, 22, blur=7.0), hx("#331704"), 0.55)
